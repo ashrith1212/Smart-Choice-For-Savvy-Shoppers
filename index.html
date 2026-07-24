@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronic Buying Suggestion System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Electronic Buying Suggestion System</h1>
+        <nav>
+            <ul>
+                <li><a href="#home" class="nav-link" data-section="home">Home</a></li>
+                <li><a href="#selection" class="nav-link" data-section="selection">Selection</a></li>
+                <li><a href="#results" class="nav-link" data-section="results">Results</a></li>
+                <li><a href="#cart" class="nav-link" data-section="cart">Cart <span id="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <!-- Login Section -->
+        <section id="login" class="page-section active">
+            <div class="login-container">
+                <h2>Login to Your Account</h2>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <div class="login-buttons">
+                        <button type="submit" class="cta-button">Login</button>
+                        <button type="button" id="skipLoginBtn" class="skip-button">Skip Login</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <h2>Welcome to Your Electronic Shopping Assistant</h2>
+                <p>Get personalized suggestions for electronics based on your needs and budget.</p>
+                <a href="#selection" class="cta-button" data-section="selection">Start Now</a>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <img src="wide.jpg" alt="Wide Selection" class="feature-icon">
+                    <h3>Wide Selection</h3>
+                    <p>Choose from a variety of electronics categories.</p>
+                </div>
+                <div class="feature">
+                    <img src="budget.jpg" alt="Budget Friendly" class="feature-icon">
+                    <h3>Budget Friendly</h3>
+                    <p>Find suggestions that fit your budget.</p>
+                </div>
+                <div class="feature">
+                    <img src="custom.jpg" alt="Personalized" class="feature-icon">
+                    <h3>Personalized</h3>
+                    <p>Get recommendations based on your specific needs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selection Section -->
+        <section id="selection" class="page-section">
+            <div class="selection-container">
+                <div class="selection-step" id="step-category">
+                    <h2>Step 1: Select a Category</h2>
+                    <div class="category-grid">
+                        <div class="category-item" data-category="mobile">
+                            <img src="phn.jpg" alt="Mobile" class="category-icon">
+                            <p>Mobiles</p>
+                        </div>
+                        <div class="category-item" data-category="laptop">
+                            <img src="lpt.avif" alt="Laptop" class="category-icon">
+                            <p>Laptops</p>
+                        </div>
+                        <div class="category-item" data-category="tv">
+                            <img src="tv.jpg" alt="TV" class="category-icon">
+                            <p>TVs</p>
+                        </div>
+                        <div class="category-item" data-category="washing_machine">
+                            <img src="wm.jpg" alt="Washing Machine" class="category-icon">
+                            <p>Washing Machines</p>
+                        </div>
+                        <div class="category-item" data-category="watch">
+                            <img src="WATCHES.webp" alt="Watch" class="category-icon">
+                            <p>Watches</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="selection-step" id="step-budget" style="display: none;">
+                    <h2>Step 2: Select Your Budget Range</h2>
+                    <div class="budget-grid">
+                        <div class="budget-item" data-budget="10000-20000">
+                            <h3>₹10,000 - ₹20,000</h3>
+                            <p>Budget-friendly options</p>
+                        </div>
+                        <div class="budget-item" data-budget="20000-30000">
+                            <h3>₹20,000 - ₹30,000</h3>
+                            <p>Mid-range options</p>
+                        </div>
+                        <div class="budget-item" data-budget="30000-40000">
+                            <h3>₹30,000 - ₹40,000</h3>
+                            <p>Premium options</p>
+                        </div>
+                        <div class="budget-item" data-budget="40000+">
+                            <h3>Above ₹40,000</h3>
+                            <p>High-end options</p>
+                        </div>
+                    </div>
+                    <button class="back-button" data-step="category">Back</button>
+                </div>
+
+                <div class="selection-step" id="step-usage" style="display: none;">
+                    <h2>Step 3: Select Your Usage</h2>
+                    
+                    <!-- Laptop Usage Options -->
+                    <div class="usage-grid" id="usage-laptop" style="display: none;">
+                        <div class="usage-item" data-usage="office">
+                            <img src="ofc.webp" alt="Office" class="usage-icon">
+                            <h3>Office</h3>
+                            <p>For professional work and productivity</p>
+                        </div>
+                        <div class="usage-item" data-usage="gaming">
+                            <img src="gmng.avif" alt="Gaming" class="usage-icon">
+                            <h3>Gaming</h3>
+                            <p>For high-performance gaming experience</p>
+                        </div>
+                        <div class="usage-item" data-usage="business">
+                            <img src="bsns.jpg" alt="Business" class="usage-icon">
+                            <h3>Business</h3>
+                            <p>For business applications and presentations</p>
+                        </div>
+                        <div class="usage-item" data-usage="study">
+                            <img src="std.webp" alt="Study" class="usage-icon">
+                            <h3>Study</h3>
+                            <p>For educational purposes and research</p>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Usage Options -->
+                    <div class="usage-grid" id="usage-mobile" style="display: none;">
+                        <div class="usage-item" data-usage="gaming">
+                            <img src="gmp.jpg" alt="Gaming" class="usage-icon">
+                            <h3>Gaming</h3>
+                            <p>For mobile gaming enthusiasts</p>
+                        </div>
+                        <div class="usage-item" data-usage="general">
+                            <img src="gnp.jpg" alt="General" class="usage-icon">
+                            <h3>General</h3>
+                            <p>For everyday use and communication</p>
+                        </div>
+                        <div class="usage-item" data-usage="business">
+                            <img src="bnp.jpg" alt="Business" class="usage-icon">
+                            <h3>Business</h3>
+                            <p>For professional use and productivity</p>
+                        </div>
+                    </div>
+
+                    <!-- TV Usage Options -->
+                    <div class="usage-grid" id="usage-tv" style="display: none;">
+                        <div class="usage-item" data-usage="home">
+                            <img src="htv.jpg" alt="Home" class="usage-icon">
+                            <h3>Home</h3>
+                            <p>For family entertainment</p>
+                        </div>
+                        <div class="usage-item" data-usage="office">
+                            <img src="otv.jpg" alt="Office" class="usage-icon">
+                            <h3>Office</h3>
+                            <p>For presentations and conference rooms</p>
+                        </div>
+                        <div class="usage-item" data-usage="public">
+                            <img src="ptv.jpg" alt="Public Places" class="usage-icon">
+                            <h3>Public Places</h3>
+                            <p>For lobbies, waiting areas, and public displays</p>
+                        </div>
+                    </div>
+
+                    <!-- Washing Machine Usage Options -->
+                    <div class="usage-grid" id="usage-washing_machine" style="display: none;">
+                        <div class="usage-item" data-usage="hostels">
+                            <img src="hswp.jpg" alt="Hostels" class="usage-icon">
+                            <h3>Hostels</h3>
+                            <p>For shared living spaces with high usage</p>
+                        </div>
+                        <div class="usage-item" data-usage="homes">
+                            <img src="hwp.webp" alt="Homes" class="usage-icon">
+                            <h3>Homes</h3>
+                            <p>For family use and regular laundry</p>
+                        </div>
+                        <div class="usage-item" data-usage="shops">
+                            <img src="shpwm.jpg" alt="Shops" class="usage-icon">
+                            <h3>Shops</h3>
+                            <p>For commercial laundry services</p>
+                        </div>
+                    </div>
+
+                    <!-- Watch Usage Options -->
+                    <div class="usage-grid" id="usage-watch" style="display: none;">
+                        <div class="usage-item" data-usage="college">
+                            <img src="cw.jpg" alt="College" class="usage-icon">
+                            <h3>College</h3>
+                            <p>For students and academic environments</p>
+                        </div>
+                        <div class="usage-item" data-usage="events">
+                            <img src="fw.jpg" alt="Events" class="usage-icon">
+                            <h3>Events</h3>
+                            <p>For formal occasions and special events</p>
+                        </div>
+                        <div class="usage-item" data-usage="general">
+                            <img src="pw.jpg" alt="General" class="usage-icon">
+                            <h3>General</h3>
+                            <p>For everyday wear and fitness tracking</p>
+                        </div>
+                    </div>
+
+                    <button class="back-button" data-step="budget">Back</button>
+                </div>
+
+                <div class="selection-step" id="step-summary" style="display: none;">
+                    <h2>Your Selection Summary</h2>
+                    <div class="summary-container">
+                        <div class="summary-item">
+                            <h3>Category:</h3>
+                            <p id="summary-category"></p>
+                        </div>
+                        <div class="summary-item">
+                            <h3>Budget Range:</h3>
+                            <p id="summary-budget"></p>
+                        </div>
+                        <div class="summary-item">
+                            <h3>Usage:</h3>
+                            <p id="summary-usage"></p>
+                        </div>
+                    </div>
+                    <div class="summary-buttons">
+                        <button class="back-button" data-step="usage">Back</button>
+                        <button id="get-suggestions-btn" class="cta-button">Get Suggestions</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="page-section">
+            <h2>Suggested Electronics</h2>
+            <div id="resultsContainer" class="results-container">
+                <!-- Results will be dynamically inserted here -->
+            </div>
+            <a href="#selection" class="cta-button" data-section="selection">Start New Search</a>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="cart" class="page-section">
+            <h2>Your Shopping Cart</h2>
+            <div id="cartContainer" class="cart-container">
+                <!-- Cart items will be dynamically inserted here -->
+                <div class="empty-cart">Your cart is empty</div>
+            </div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <h3>Total:</h3>
+                    <p id="cartTotal">₹0</p>
+                </div>
+                <button id="checkoutBtn" class="cta-button" disabled>Proceed to Checkout</button>
+            </div>
+        </section>
+
+        <!-- Checkout Section -->
+        <section id="checkout" class="page-section">
+            <h2>Checkout</h2>
+            <div class="checkout-container">
+                <div class="checkout-form">
+                    <h3>Shipping Information</h3>
+                    <form id="shippingForm">3
+                        <div class="form-group">
+                            <label for="fullName">Full Name:</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address:</label>
+                            <textarea id="address" required rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City:</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pincode">Pincode:</label>
+                            <input type="text" id="pincode" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number:</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                    </form>
+
+                    <h3>Payment Method</h3>
+                    <div class="payment-options">
+                        <div class="payment-option">
+                            <input type="radio" id="creditCard" name="paymentMethod" value="creditCard" checked>
+                            <label for="creditCard">Credit Card</label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" id="debitCard" name="paymentMethod" value="debitCard">
+                            <label for="debitCard">Debit Card</label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" id="upi" name="paymentMethod" value="upi">
+                            <label for="upi">UPI</label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" id="cod" name="paymentMethod" value="cod">
+                            <label for="cod">Cash on Delivery</label>
+                        </div>
+                    </div>
+
+                    <div id="cardDetails" class="card-details">
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number:</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date:</label>
+                                <input type="text" id="expiryDate" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV:</label>
+                                <input type="text" id="cvv" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="upiDetails" class="upi-details" style="display: none;">
+                        <div class="form-group">
+                            <label for="upiId">UPI ID:</label>
+                            <input type="text" id="upiId" placeholder="example@upi">
+                        </div>
+                    </div>
+
+                    <div class="checkout-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="checkoutSubtotal">₹0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span>₹100</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (18%):</span>
+                            <span id="checkoutTax">₹0</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="checkoutTotal">₹0</span>
+                        </div>
+                    </div>
+
+                    <button id="placeOrderBtn" class="cta-button">Place Order</button>
+                    <button class="back-button" id="backToCartBtn">Back to Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Confirmation Section -->
+        <section id="confirmation" class="page-section">
+            <div class="confirmation-container">
+                <div class="confirmation-icon">✓</div>
+                <h2>Order Placed Successfully!</h2>
+                <p>Your order has been placed successfully. You will receive a confirmation email shortly.</p>
+                <p>Order ID: <span id="orderId"></span></p>
+                <a href="#home" class="cta-button" data-section="home">Continue Shopping</a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Electronic Buying Suggestion System. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

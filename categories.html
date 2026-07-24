@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronic Buying Suggestion System - Categories</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Electronic Buying Suggestion System</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html" class="active">Categories</a></li>
+                <li><a href="results.html">Results</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h2>Select a Category</h2>
+        <div class="category-grid">
+            <div class="category-item" data-category="mobile">
+                <img src="/placeholder.svg?height=64&width=64" alt="Mobile" class="category-icon">
+                <p>Mobiles</p>
+            </div>
+            <div class="category-item" data-category="laptop">
+                <img src="/placeholder.svg?height=64&width=64" alt="Laptop" class="category-icon">
+                <p>Laptops</p>
+            </div>
+            <div class="category-item" data-category="tv">
+                <img src="/placeholder.svg?height=64&width=64" alt="TV" class="category-icon">
+                <p>TVs</p>
+            </div>
+            <div class="category-item" data-category="washing_machine">
+                <img src="/placeholder.svg?height=64&width=64" alt="Washing Machine" class="category-icon">
+                <p>Washing Machines</p>
+            </div>
+            <div class="category-item" data-category="watch">
+                <img src="/placeholder.svg?height=64&width=64" alt="Watch" class="category-icon">
+                <p>Watches</p>
+            </div>
+        </div>
+        <form id="suggestionForm" class="suggestion-form">
+            <h3>Enter Your Preferences</h3>
+            <div class="form-group">
+                <label for="category">Selected Category:</label>
+                <input type="text" id="category" readonly>
+            </div>
+            <div class="form-group">
+                <label for="budget">Budget ($):</label>
+                <input type="number" id="budget" required min="1">
+            </div>
+            <div class="form-group">
+                <label for="usage">Intended Use:</label>
+                <textarea id="usage" required rows="4"></textarea>
+            </div>
+            <button type="submit">Get Suggestions</button>
+        </form>
+    </main>
+    <footer>
+        <p>&copy; 2023 Electronic Buying Suggestion System. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+
